@@ -1,1 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Birthday, My Favorite Person 💗</title>
+<meta name="theme-color" content="#0a0620" />
+<meta name="description" content="A little universe of love, made just for you." />
 
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+<!-- Tailwind (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['Quicksand', 'system-ui', 'sans-serif'],
+          script: ['"Great Vibes"', 'cursive'],
+        },
+        colors: {
+          midnight: '#0a0620',
+          rosegold: '#f7c9a0',
+          blush: '#ff9ecb',
+          violetglow: '#a06bff',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root{
+    --pink:#ff6fb5;
+    --blush:#ff9ecb;
+    --violet:#a06bff;
+    --gold:#f7c9a0;
+    --midnight:#0a0620;
+  }
+
+  *{ -webkit-tap-highlight-color: transparent; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:#0a0620; color:#fff; overflow-x:hidden;
+    font-family:'Quicksand',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{ background:#ff6fb5; color:#0a0620; }
+  ::-webkit-scrollbar{ width:8px; }
+  ::-webkit-scrollbar-track{ background:#0a0620; }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(#ff6fb5,#a06bff); border-radius:99px; }
+
+  /* ---------- Glass ---------- */
+  .glass{
+    background:linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border:1px solid rgba(255,255,255,0.14);
+    box-shadow:
+      0 24px 70px rgba(120,40,160,0.28),
+      inset 0 1px 0 rgba(255,255,255,0.20);
+  }
+  .glass-soft{
+    background:linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border:1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 18px 50px rgba(120,40,160,0.22);
+  }
+
+  /* ---------- Gradient glow text ---------- */
+  .text-glow{
+    background:linear-gradient(90deg,#ffd1e8,#ff6fb5,#c9a7ff,#f7c9a0,#ff6fb5,#ffd1e8);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: shimmer 9s linear infinite;
+    filter: drop-shadow(0 0 26px rgba(255,111,181,0.45));
+  }
+  @keyframes shimmer{ to{ background-position:300% 0; } }
+
+  .gold-glow{
+    background:linear-gradient(90deg,#ffe9d2,#f7c9a0,#ffd1e8,#f7c9a0);
+    background-size:250% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: shimmer 7s linear infinite;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary{
+    position:relative;
+    background:linear-gradient(135deg,#ffd1e8 0%,#ff8fc4 45%,#c9a7ff 100%);
+    color:#1a0a24;
+    font-weight:700;
+    box-shadow:0 12px 40px rgba(255,111,181,0.55), inset 0 1px 0 rgba(255,255,255,0.7);
+    transition: box-shadow .35s ease;
+  }
+  .btn-primary:hover{ box-shadow:0 16px 55px rgba(255,111,181,0.85), inset 0 1px 0 rgba(255,255,255,0.9); }
+  .btn-primary::after{
+    content:""; position:absolute; inset:-3px; border-radius:9999px;
+    background:linear-gradient(135deg,#ff8fc4,#c9a7ff,#ff8fc4);
+    filter:blur(14px); opacity:.55; z-index:-1;
+    animation: pulseGlow 3.2s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{ 0%,100%{opacity:.35; transform:scale(1);} 50%{opacity:.75; transform:scale(1.06);} }
+
+  .btn-ghost{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.18);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    transition: all .3s ease;
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.14); border-color:rgba(255,158,203,0.6); }
+
+  /* ---------- Background orbs ---------- */
+  .orb{ position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; opacity:.5; }
+  @keyframes orbFloat{
+    0%,100%{ transform:translate3d(0,0,0) scale(1); }
+    50%{ transform:translate3d(30px,-40px,0) scale(1.12); }
+  }
+
+  /* ---------- Balloons ---------- */
+  .balloon{ position:absolute; bottom:-25vh; animation: rise linear infinite; will-change: transform; }
+  .balloon-body{
+    width:46px; height:58px; border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255,255,255,.85), rgba(255,255,255,0) 46%),
+      var(--c);
+    box-shadow: 0 0 26px var(--c), inset -6px -8px 18px rgba(0,0,0,.18);
+    position:relative;
+  }
+  .balloon-body::after{
+    content:""; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    border-left:5px solid transparent; border-right:5px solid transparent;
+    border-top:8px solid var(--c);
+  }
+  .balloon-string{
+    width:1px; height:56px; margin:0 auto;
+    background:linear-gradient(to bottom, rgba(255,255,255,.55), rgba(255,255,255,0));
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) rotate(-5deg); }
+    100%{ transform:translateY(-150vh) rotate(5deg); }
+  }
+
+  /* ---------- Gift box ---------- */
+  .gift-scene{
+    position:relative; width:210px; height:210px; margin:0 auto;
+    perspective:900px; cursor:pointer; user-select:none;
+  }
+  .gift-base{
+    position:absolute; left:25px; bottom:0; width:160px; height:128px;
+    border-radius:12px;
+    background:linear-gradient(150deg,#ff8fc4 0%,#d96bd8 55%,#a06bff 100%);
+    box-shadow: inset -18px -18px 42px rgba(0,0,0,.25), 0 24px 60px rgba(255,111,181,.45);
+    overflow:hidden;
+  }
+  .gift-lid{
+    position:absolute; left:12px; top:36px; width:186px; height:46px;
+    border-radius:12px;
+    background:linear-gradient(150deg,#ffc0e0 0%,#d98bff 60%,#b47bff 100%);
+    box-shadow: 0 12px 34px rgba(255,111,181,.55), inset 0 2px 0 rgba(255,255,255,.55);
+    z-index:6;
+  }
+  .ribbon-v{
+    position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:26px; height:100%;
+    background:linear-gradient(180deg,#ffe9d2,#f7c9a0,#e0b184);
+    box-shadow:0 0 18px rgba(247,201,160,.65);
+    z-index:2;
+  }
+  .ribbon-h{
+    position:absolute; left:0; top:50%; transform:translateY(-50%);
+    width:100%; height:24px;
+    background:linear-gradient(90deg,#ffe9d2,#f7c9a0,#e0b184);
+    box-shadow:0 0 18px rgba(247,201,160,.65);
+    z-index:3;
+  }
+  .gift-bow{
+    position:absolute; left:50%; top:-26px; transform:translateX(-50%);
+    width:74px; height:34px; z-index:7;
+  }
+  .gift-bow span{
+    position:absolute; top:0; width:34px; height:30px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:linear-gradient(140deg,#ffe9d2,#f7c9a0);
+    box-shadow:0 0 20px rgba(247,201,160,.75);
+  }
+  .gift-bow span:nth-child(1){ left:0; transform:rotate(-18deg); }
+  .gift-bow span:nth-child(2){ right:0; transform:rotate(18deg); }
+  .gift-bow span:nth-child(3){
+    left:50%; top:12px; transform:translateX(-50%);
+    width:16px; height:16px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff,#f7c9a0);
+  }
+
+  /* ---------- Envelope ---------- */
+  .envelope{
+    position:relative; width:290px; height:196px; margin:0 auto;
+    perspective:1000px; cursor:pointer; user-select:none;
+  }
+  .env-back{
+    position:absolute; inset:0; border-radius:14px;
+    background:linear-gradient(160deg,#ffd7ea,#ffb0d4);
+    box-shadow:0 28px 70px rgba(255,111,181,.40);
+  }
+  .env-letter{
+    position:absolute; left:14px; right:14px; top:16px; height:150px;
+    border-radius:10px;
+    background:linear-gradient(170deg,#fffdf9,#ffeaf3);
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+    z-index:3;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .8s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+    opacity:0;
+  }
+  .envelope.open .env-letter{ transform:translateY(-96px) rotate(-2deg); opacity:1; }
+  .env-front{
+    position:absolute; inset:0; z-index:4; border-radius:14px;
+    background:linear-gradient(160deg,#ffc9e2,#ff9ecb);
+    clip-path:polygon(0 100%, 50% 42%, 100% 100%);
+  }
+  .env-flap{
+    position:absolute; inset:0; z-index:5; border-radius:14px;
+    background:linear-gradient(180deg,#ffb8d8,#ff8fc4);
+    clip-path:polygon(0 0, 100% 0, 50% 60%);
+    transform-origin:top center;
+    transform-style:preserve-3d;
+    transition: transform .85s cubic-bezier(.22,1,.36,1), z-index 0s .42s;
+  }
+  .envelope.open .env-flap{ transform:rotateX(180deg); z-index:1; }
+
+  /* ---------- Cake ---------- */
+  .cake-wrap{ position:relative; width:270px; height:250px; margin:0 auto; }
+  .cake-plate{
+    position:absolute; bottom:0; left:-12px; right:-12px; height:20px; border-radius:50%;
+    background:linear-gradient(180deg,#ffe9d2,#c99b78);
+    box-shadow:0 22px 60px rgba(255,111,181,.45);
+  }
+  .cake-layer{ position:absolute; left:50%; transform:translateX(-50%); border-radius:14px; overflow:hidden; }
+  .layer-bot{ width:236px; height:74px; bottom:14px; background:linear-gradient(180deg,#ffb0d4,#ff5fae); box-shadow: inset 0 -16px 30px rgba(0,0,0,.20); }
+  .layer-mid{ width:184px; height:62px; bottom:84px; background:linear-gradient(180deg,#e0b6ff,#8f56ff); box-shadow: inset 0 -16px 30px rgba(0,0,0,.20); }
+  .layer-top{ width:134px; height:54px; bottom:142px; background:linear-gradient(180deg,#ffe1ef,#ff9ecb); box-shadow: inset 0 -16px 30px rgba(0,0,0,.18); }
+  .cake-layer::after{
+    content:""; position:absolute; left:0; right:0; top:0; height:18px;
+    background: radial-gradient(circle at 12px 2px, #fff 9px, transparent 10px) repeat-x;
+    background-size:24px 24px;
+    opacity:.92;
+  }
+  .candles{
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:196px; display:flex; gap:24px; z-index:5;
+  }
+  .candle{
+    position:relative; width:9px; height:40px; border-radius:4px;
+    background:repeating-linear-gradient(45deg,#ffffff 0 6px,#ff6fb5 6px 12px);
+    box-shadow:0 0 14px rgba(255,111,181,.7);
+  }
+  .flame{
+    position:absolute; left:50%; top:-22px; width:13px; height:22px;
+    border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+    background:radial-gradient(circle at 50% 78%, #ffffff 0%, #ffd166 38%, #ff8a3d 72%, rgba(255,138,61,0) 78%);
+    box-shadow:0 0 18px #ffb347, 0 0 40px #ff8a3d;
+    transform-origin:bottom center;
+    animation:flicker .38s infinite alternate;
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  @keyframes flicker{
+    from{ transform:translateX(-50%) scale(1) rotate(-4deg); opacity:.9; }
+    to{ transform:translateX(-50%) scale(1.14) rotate(4deg); opacity:1; }
+  }
+  .flame.out{ opacity:0; transform:translateX(-50%) scale(.15); }
+  .smoke{
+    position:absolute; left:50%; top:-22px; width:10px; height:10px; border-radius:50%;
+    background:rgba(255,255,255,.45);
+    animation: smokeUp 1.6s ease-out forwards;
+  }
+  @keyframes smokeUp{
+    0%{ opacity:.7; transform:translate(-50%,0) scale(.6); }
+    100%{ opacity:0; transform:translate(-50%,-70px) scale(2.2); }
+  }
+
+  /* ---------- Misc ---------- */
+  .divider-glow{
+    height:1px; width:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,158,203,.55), transparent);
+  }
+  .no-scroll{ overflow:hidden; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+  }
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<!-- ============================================================
+     IMPORT MAP  (React 18 + Framer Motion + Lucide + Confetti)
+     ============================================================ -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0?external=react",
+    "canvas-confetti": "https://esm.sh/canvas-confetti@1.9.3"
+  }
+}
+</script>
+
+<!-- Babel for in-browser JSX -->
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+
+<!-- ============================================================
+     APP
+     ============================================================ -->
+<script type="text/babel" data-type="module" data-presets="react">
+
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { createRoot } from "react-dom/client";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import confetti from "canvas-confetti";
+import {
+  Heart, Sparkles, Gift, Mail, Cake as CakeIcon, Star,
+  ChevronDown, PartyPopper, Wand2, Camera, Music, Pause, X
+} from "lucide-react";
+
+/* ============================================================
+   ✏️  EDIT EVERYTHING HERE — all text is personalised in one place
+   ============================================================ */
+const CONFIG = {
+  herName: "Beautiful",
+  birthdayMonth: 12,          // December
+  birthdayDay: 12,            // 12th
+
+  /* --- Intro --- */
+  introLine: "I made something special for you...",
+  introSub: "a little universe of love, just for you",
+  introButton: "Open Your Surprise",
+
+  /* --- Hero --- */
+  heroKicker: "12 · December",
+  heroTitle: "Happy Birthday, Beautiful!",
+  heroMessage:
+    "Today is all about you, your smile, your happiness, and all the beautiful things you deserve.",
+
+  /* --- Countdown --- */
+  countdownTitle: "Counting down to your special day",
+  countdownSub: "Something magical is on its way...",
+  todayText: "IT'S YOUR SPECIAL DAY!",
+  afterText: "Your special day has come... and the celebration never ends.",
+
+  /* --- Gift --- */
+  giftTitle: "A little gift for you",
+  giftHint: "tap the box to open",
+  giftMessage:
+    "No box could ever hold what you mean to me — but inside this one is something I've been saving all year: my whole heart, and a promise to make you smile every single day. 💗",
+
+  /* --- Letter --- */
+  letterTitle: "A letter for you",
+  letterHint: "tap the envelope to open",
+  letterText:
+    "Happy Birthday to someone who makes ordinary days feel special. I hope today brings you endless happiness, laughter, beautiful memories, and everything your heart wishes for. You deserve kindness, love, and all the wonderful things life has to offer. I hope your smile never fades and that this new year of your life is filled with amazing moments. Happy Birthday! 💗",
+
+  /* --- Gallery ---
+     Put your own image URLs here, e.g. "photos/us1.jpg"
+     Leave src as "" to show an elegant placeholder with an upload button. */
+  galleryTitle: "Our little scrapbook",
+  gallerySub: "Tap a photo to add one of our memories",
+  gallery: [
+    { src: "", caption: "A beautiful memory ✨" },
+    { src: "", caption: "One of my favourite moments 💗" },
+    { src: "", caption: "A moment I never want to forget 🌷" },
+    { src: "", caption: "You, being effortlessly you 💫" },
+    { src: "", caption: "My favourite kind of day ☁️" },
+    { src: "", caption: "Us — and a thousand more to come 🎀" },
+  ],
+
+  /* --- Happiness button --- */
+  happinessTitle: "A little happiness, on demand",
+  happinessSub: "Every tap sends a little love your way",
+  happinessButton: "Tap for a little happiness",
+  happinessMessages: [
+    "You deserve the happiest days!",
+    "Keep shining, always ✨",
+    "Your happiness matters — so much.",
+    "Sending you birthday wishes! 💗",
+    "The world is softer with you in it.",
+    "You are somebody's favourite person. (Mine.)",
+    "Today, the universe celebrates you 🌸",
+    "Your smile is my favourite thing.",
+  ],
+
+  /* --- Cake --- */
+  cakeTitle: "Make a wish",
+  cakeSub: "Close your eyes, think of something wonderful...",
+  wishButton: "Make a Wish",
+  wishMessage: "May all your dreams come true!",
+
+  /* --- Finale --- */
+  finalTitle: "Happy Birthday, My Favorite Person",
+  finalMessage:
+    "I hope this day reminds you how special you are and how much happiness you deserve. Never stop smiling, dreaming, and being yourself. Wishing you the most beautiful birthday ever. 💗",
+
+  /* --- Optional background music (mp3 URL). Leave "" to hide the button --- */
+  musicUrl: "",
+};
+
+/* ============================================================
+   CONFETTI HELPERS
+   ============================================================ */
+const CONFETTI_COLORS = ["#ff9ecb", "#ff6fb5", "#c9a7ff", "#f7c9a0", "#ffffff", "#8ee7ff"];
+
+let _heartShape = null;
+function getHeartShape() {
+  if (!_heartShape) {
+    try { _heartShape = confetti.shapeFromText({ text: "💗", scalar: 2 }); }
+    catch (e) { _heartShape = null; }
+  }
+  return _heartShape;
+}
+
+function fireConfetti(opts = {}) {
+  confetti({
+    particleCount: 90,
+    spread: 95,
+    startVelocity: 42,
+    gravity: 0.9,
+    scalar: 1,
+    ticks: 220,
+    colors: CONFETTI_COLORS,
+    disableForReducedMotion: true,
+    ...opts,
+  });
+}
+
+function fireHearts(opts = {}) {
+  const shape = getHeartShape();
+  confetti({
+    particleCount: 22,
+    spread: 80,
+    startVelocity: 26,
+    gravity: 0.75,
+    scalar: 2,
+    ticks: 240,
+    colors: ["#ff9ecb", "#ff6fb5", "#ffffff"],
+    shapes: shape ? [shape] : ["circle"],
+    disableForReducedMotion: true,
+    ...opts,
+  });
+}
+
+function bigCelebration() {
+  fireConfetti({ particleCount: 140, spread: 120, origin: { y: 0.55 } });
+  setTimeout(() => fireHearts({ origin: { x: 0.2, y: 0.6 } }), 150);
+  setTimeout(() => fireHearts({ origin: { x: 0.8, y: 0.6 } }), 320);
+  setTimeout(() => fireConfetti({ particleCount: 110, spread: 100, origin: { y: 0.4 }, startVelocity: 55 }), 480);
+}
+
+/* ============================================================
+   IMAGE HELPER (resizes uploads so localStorage survives)
+   ============================================================ */
+function readImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const MAX = 1100;
+        const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   BACKGROUND — particle field (stars / hearts / sparkles)
+   ============================================================ */
+function ParticleField() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, dpr = 1, raf = 0, particles = [];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const COLORS = ["#ff9ecb", "#ff6fb5", "#c9a7ff", "#f7c9a0", "#ffffff"];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function makeParticle() {
+      const r = Math.random();
+      const type = r < 0.18 ? "heart" : r < 0.55 ? "star" : "dot";
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * 2.4 + 0.9,
+        speed: Math.random() * 0.32 + 0.05,
+        drift: (Math.random() - 0.5) * 0.24,
+        alpha: Math.random() * 0.55 + 0.22,
+        twinkle: Math.random() * Math.PI * 2,
+        twinkleSpeed: Math.random() * 0.028 + 0.008,
+        type,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+      };
+    }
+
+    function drawHeart(x, y, s) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x, y - s * 0.5, x - s, y - s * 0.5, x - s, y + s * 0.2);
+      ctx.bezierCurveTo(x - s, y + s * 0.75, x, y + s, x, y + s * 1.35);
+      ctx.bezierCurveTo(x, y + s, x + s, y + s * 0.75, x + s, y + s * 0.2);
+      ctx.bezierCurveTo(x + s, y - s * 0.5, x, y - s * 0.5, x, y);
+      ctx.fill();
+    }
+
+    function drawSparkle(x, y, r) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+    }
+
+    function loop() {
+      raf = requestAnimationFrame(loop);
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of particles) {
+        p.y -= p.speed;
+        p.x += p.drift;
+        p.twinkle += p.twinkleSpeed;
+
+        if (p.y < -30) { p.y = h + 30; p.x = Math.random() * w; }
+        if (p.x < -30) p.x = w + 30;
+        if (p.x > w + 30) p.x = -30;
+
+        const flicker = 0.55 + Math.sin(p.twinkle) * 0.45;
+        ctx.globalAlpha = p.alpha * flicker;
+        ctx.fillStyle = p.color;
+
+        if (p.type === "heart") {
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = p.color;
+          drawHeart(p.x, p.y, p.size * 2.1);
+          ctx.shadowBlur = 0;
+        } else if (p.type === "star") {
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = p.color;
+          drawSparkle(p.x, p.y, p.size * 2.2);
+          ctx.shadowBlur = 0;
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    resize();
+    const count = window.innerWidth < 640 ? 52 : window.innerWidth < 1024 ? 80 : 110;
+    particles = Array.from({ length: count }, makeParticle);
+
+    window.addEventListener("resize", resize, { passive: true });
+    if (!reduced) raf = requestAnimationFrame(loop);
+    else {
+      // static render
+      loop();
+      cancelAnimationFrame(raf);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={ref}
+      className="fixed inset-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 1 }}
+      aria-hidden="true"
+    />
+  );
+}
+
+/* ============================================================
+   BACKGROUND — aurora orbs
+   ============================================================ */
+function AuroraOrbs() {
+  const orbs = [
+    { size: 420, top: "-12%", left: "-14%", color: "#ff6fb5", delay: "0s", dur: "18s" },
+    { size: 380, top: "8%", right: "-16%", color: "#a06bff", delay: "-6s", dur: "22s" },
+    { size: 340, bottom: "-10%", left: "18%", color: "#6b8bff", delay: "-11s", dur: "26s" },
+    { size: 260, bottom: "24%", right: "8%", color: "#f7c9a0", delay: "-3s", dur: "20s" },
+  ];
+  return (
+    <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }} aria-hidden="true">
+      {orbs.map((o, i) => (
+        <div
+          key={i}
+          className="orb"
+          style={{
+            width: o.size,
+            height: o.size,
+            top: o.top,
+            left: o.left,
+            right: o.right,
+            bottom: o.bottom,
+            background: `radial-gradient(circle, ${o.color} 0%, transparent 70%)`,
+            animation: `orbFloat ${o.dur} ease-in-out infinite`,
+            animationDelay: o.delay,
+          }}
+        />
+      ))}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(1200px 700px at 50% -10%, rgba(160,107,255,0.18), transparent 60%), radial-gradient(900px 600px at 50% 110%, rgba(255,111,181,0.16), transparent 60%)",
+        }}
+      />
+    </div>
+  );
+}
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  return (
+    <motion.div
+      style={{ scaleX }}
+      className="fixed top-0 left-0 right-0 h-[3px] origin-left z-50"
+      aria-hidden="true"
+    >
+      <div
+        className="w-full h-full"
+        style={{
+          background: "linear-gradient(90deg,#ff9ecb,#ff6fb5,#c9a7ff,#f7c9a0)",
+          boxShadow: "0 0 18px rgba(255,111,181,0.9)",
+        }}
+      />
+    </motion.div>
+  );
+}
+
+/* ============================================================
+   REUSABLE — reveal on scroll
+   ============================================================ */
+function Reveal({ children, delay = 0, y = 36, className = "" }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SectionTitle({ kicker, title, sub, icon: Icon }) {
+  return (
+    <Reveal className="text-center mb-12 sm:mb-16">
+      {kicker && (
+        <p className="font-script text-2xl sm:text-3xl text-blush/90 mb-2">{kicker}</p>
+      )}
+      <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-glow flex items-center justify-center gap-3">
+        {Icon && <Icon className="w-7 h-7 sm:w-9 sm:h-9 text-blush shrink-0" />}
+        <span>{title}</span>
+      </h2>
+      {sub && <p className="mt-4 text-white/60 text-sm sm:text-base max-w-lg mx-auto">{sub}</p>}
+    </Reveal>
+  );
+}
+
+/* ============================================================
+   1. INTRO SCREEN
+   ============================================================ */
+function IntroScreen({ onEnter }) {
+  const words = CONFIG.introLine.split(" ");
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, scale: 1.1, filter: "blur(18px)" }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      style={{
+        background:
+          "radial-gradient(900px 600px at 50% 20%, rgba(160,107,255,0.28), transparent 65%), radial-gradient(700px 500px at 50% 90%, rgba(255,111,181,0.25), transparent 65%), #07041a",
+      }}
+    >
+      {/* little stars */}
+      {Array.from({ length: 26 }).map((_, i) => (
+        <motion.span
+          key={i}
+          className="absolute rounded-full bg-white"
+          style={{
+            width: Math.random() * 3 + 1,
+            height: Math.random() * 3 + 1,
+            top: `${Math.random() * 100}%`,
+            left: `${Math.random() * 100}%`,
+            boxShadow: "0 0 10px #fff",
+          }}
+          animate={{ opacity: [0.15, 1, 0.15], scale: [0.8, 1.3, 0.8] }}
+          transition={{
+            duration: 2 + Math.random() * 3,
+            repeat: Infinity,
+            delay: Math.random() * 3,
+          }}
+        />
+      ))}
+
+      <motion.div
+        initial={{ scale: 0.5, opacity: 0, rotate: -20 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-8"
+      >
+        <div className="relative">
+          <Heart className="w-14 h-14 text-blush" fill="currentColor" />
+          <motion.div
+            className="absolute inset-0 rounded-full"
+            animate={{ scale: [1, 1.6, 1], opacity: [0.6, 0, 0.6] }}
+            transition={{ duration: 2.6, repeat: Infinity }}
+            style={{ boxShadow: "0 0 50px 20px rgba(255,111,181,0.55)" }}
+          />
+        </div>
+      </motion.div>
+
+      <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold leading-snug max-w-3xl">
+        {words.map((w, i) => (
+          <motion.span
+            key={i}
+            className="inline-block mr-[0.35em]"
+            initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ delay: 0.35 + i * 0.11, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              background: "linear-gradient(120deg,#ffffff,#ffd1e8,#c9a7ff)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+            }}
+          >
+            {w}
+          </motion.span>
+        ))}
+      </h1>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.1, duration: 1 }}
+        className="mt-5 text-white/55 font-body text-sm sm:text-base tracking-wide"
+      >
+        {CONFIG.introSub}
+      </motion.p>
+
+      <motion.button
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.4, duration: 0.8 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.96 }}
+        onClick={onEnter}
+        className="btn-primary mt-11 px-8 sm:px-10 py-4 rounded-full text-base sm:text-lg font-bold flex items-center gap-3"
+      >
+        <Mail className="w-5 h-5" />
+        {CONFIG.introButton} 💌
+      </motion.button>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2, duration: 1 }}
+        className="absolute bottom-8 text-[11px] tracking-[0.3em] uppercase text-white/25"
+      >
+        made with love
+      </motion.p>
+    </motion.div>
+  );
+}
+
+/* ============================================================
+   BALLOONS
+   ============================================================ */
+function Balloons({ count = 10 }) {
+  const colors = ["#ff6fb5", "#c9a7ff", "#f7c9a0", "#ff9ecb", "#8ee7ff", "#b47bff"];
+  const items = useMemo(
+    () =>
+      Array.from({ length: count }).map((_, i) => ({
+        left: `${(i * 100) / count + Math.random() * 6}%`,
+        color: colors[i % colors.length],
+        duration: 16 + Math.random() * 14,
+        delay: -Math.random() * 22,
+        scale: 0.6 + Math.random() * 0.7,
+      })),
+    [count]
+  );
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      {items.map((b, i) => (
+        <div
+          key={i}
+          className="balloon"
+          style={{
+            left: b.left,
+            animationDuration: `${b.duration}s`,
+            animationDelay: `${b.delay}s`,
+            transform: `scale(${b.scale})`,
+          }}
+        >
+          <div className="balloon-body" style={{ "--c": b.color }} />
+          <div className="balloon-string" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ============================================================
+   SCROLL HINT
+   ============================================================ */
+function ScrollHint() {
+  return (
+    <motion.div
+      className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/40"
+      animate={{ y: [0, 10, 0] }}
+      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <span className="text-[10px] tracking-[0.3em] uppercase">scroll</span>
+      <ChevronDown className="w-5 h-5" />
+    </motion.div>
+  );
+}
+
+/* ============================================================
+   3. HERO
+   ============================================================ */
+function Hero() {
+  useEffect(() => {
+    const t = setTimeout(() => {
+      fireConfetti({ particleCount: 70, spread: 100, origin: { y: 0.35 }, startVelocity: 38 });
+    }, 700);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <section
+      id="hero"
+      className="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 overflow-hidden"
+      style={{ zIndex: 2 }}
+    >
+      <Balloons count={11} />
+
+      <motion.p
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.2 }}
+        className="font-script text-3xl sm:text-4xl gold-glow mb-2"
+      >
+        {CONFIG.heroKicker}
+      </motion.p>
+
+      <motion.h1
+        initial={{ opacity: 0, y: 30, filter: "blur(14px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ duration: 1.2, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="font-display font-black text-glow leading-[1.08] text-[2.35rem] sm:text-6xl md:text-7xl lg:text-8xl max-w-5xl"
+      >
+        {CONFIG.heroTitle}
+      </motion.h1>
+
+      <motion.div
+        initial={{ opacity: 0, scaleX: 0 }}
+        animate={{ opacity: 1, scaleX: 1 }}
+        transition={{ duration: 1.2, delay: 0.9 }}
+        className="divider-glow my-7 max-w-xs sm:max-w-md"
+      />
+
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 1.05 }}
+        className="max-w-xl text-sm sm:text-lg text-white/70 leading-relaxed px-2"
+      >
+        {CONFIG.heroMessage}
+      </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 1.3 }}
+        className="mt-9 flex flex-wrap items-center justify-center gap-3"
+      >
+        <div className="glass rounded-full px-5 py-2.5 flex items-center gap-2 text-xs sm:text-sm text-white/80">
+          <Sparkles className="w-4 h-4 text-rosegold" />
+          A whole day dedicated to you
+        </div>
+        <div className="glass rounded-full px-5 py-2.5 flex items-center gap-2 text-xs sm:text-sm text-white/80">
+          <Heart className="w-4 h-4 text-blush" fill="currentColor" />
+          Made with love
+        </div>
+      </motion.div>
+
+      <ScrollHint />
+    </section>
+  );
+}
+
+/* ============================================================
+   2. COUNTDOWN
+   ============================================================ */
+function useCountdown() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return useMemo(() => {
+    const y = now.getFullYear();
+    const m = CONFIG.birthdayMonth - 1;
+    const d = CONFIG.birthdayDay;
+    const target = new Date(y, m, d, 0, 0, 0, 0);
+
+    const isToday = now.getMonth() === m && now.getDate() === d;
+    const diff = target - now;
+
+    let status = "before";
+    if (isToday) status = "today";
+    else if (diff < 0) status = "after";
+
+    const clamped = Math.max(diff, 0);
+    return {
+      status,
+      days: Math.floor(clamped / 86400000),
+      hours: Math.floor(clamped / 3600000) % 24,
+      minutes: Math.floor(clamped / 60000) % 60,
+      seconds: Math.floor(clamped / 1000) % 60,
+    };
+  }, [now]);
+}
+
+function TimeCard({ value, label, delay }) {
+  const display = String(value).padStart(2, "0");
+  return (
+    <Reveal delay={delay}>
+      <div className="glass rounded-2xl sm:rounded-3xl px-2.5 py-4 sm:px-6 sm:py-7 min-w-[68px] sm:min-w-[112px] relative overflow-hidden">
+        <div
+          className="absolute inset-x-0 top-0 h-px"
+          style={{ background: "linear-gradient(90deg,transparent,rgba(255,158,203,.9),transparent)" }}
+        />
+        <div className="font-display font-bold text-2xl sm:text-5xl text-glow tabular-nums leading-none">
+          {display}
+        </div>
+        <div className="mt-2 text-[9px] sm:text-[11px] tracking-[0.22em] uppercase text-white/45">
+          {label}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function CountdownSection() {
+  const { status, days, hours, minutes, seconds } = useCountdown();
+
+  return (
+    <section id="countdown" className="relative px-5 py-20 sm:py-28" style={{ zIndex: 2 }}>
+      <div className="max-w-4xl mx-auto">
+        <SectionTitle
+          kicker={status === "today" ? "today is the day" : "so close"}
+          title={CONFIG.countdownTitle}
+          sub={status === "before" ? CONFIG.countdownSub : undefined}
+          icon={Sparkles}
+        />
+
+        <AnimatePresence mode="wait">
+          {status === "before" && (
+            <motion.div
+              key="countdown"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.7 }}
+              className="flex items-stretch justify-center gap-2 sm:gap-5"
+            >
+              <TimeCard value={days} label="Days" delay={0} />
+              <TimeCard value={hours} label="Hours" delay={0.08} />
+              <TimeCard value={minutes} label="Minutes" delay={0.16} />
+              <TimeCard value={seconds} label="Seconds" delay={0.24} />
+            </motion.div>
+          )}
+
+          {(status === "today" || status === "after") && (
+            <motion.div
+              key="celebrate"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="glass rounded-3xl px-6 py-12 sm:py-16 text-center relative overflow-hidden"
+            >
+              <motion.div
+                className="absolute -inset-24 opacity-40"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, transparent, rgba(255,111,181,.35), transparent, rgba(160,107,255,.35), transparent)",
+                }}
+              />
+              <div className="relative">
+                <PartyPopper className="w-12 h-12 mx-auto text-rosegold mb-5" />
+                <h3 className="font-display text-2xl sm:text-4xl font-bold text-glow leading-tight">
+                  {status === "today" ? CONFIG.todayText : CONFIG.afterText}
+                </h3>
+                <p className="mt-4 text-white/60 text-sm sm:text-base">
+                  {status === "today" ? "🎂 🎈 💗 ✨ 🎁" : "🎉 💗 ✨"}
+                </p>
+                <button
+                  onClick={bigCelebration}
+                  className="btn-primary mt-8 px-7 py-3 rounded-full text-sm sm:text-base flex items-center gap-2 mx-auto"
+                >
+                  <PartyPopper className="w-5 h-5" />
+                  Celebrate again
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   4. GIFT BOX
+   ============================================================ */
+function GiftSection() {
+  const [opened, setOpened] = useState(false);
+
+  const open = () => {
+    if (opened) return;
+    setOpened(true);
+    fireHearts({ particleCount: 34, origin: { y: 0.62 } });
+    setTimeout(() => fireConfetti({ particleCount: 120, spread: 120, origin: { y: 0.6 } }), 120);
+    setTimeout(() => fireHearts({ particleCount: 26, origin: { y: 0.5 } }), 380);
+  };
+
+  return (
+    <section id="gift" className="relative px-5 py-20 sm:py-28" style={{ zIndex: 2 }}>
+      <div className="max-w-3xl mx-auto text-center">
+        <SectionTitle kicker="just for you" title={CONFIG.giftTitle} sub={CONFIG.giftHint} icon={Gift} />
+
+        <motion.div
+          className="gift-scene"
+          onClick={open}
+          whileHover={{ scale: opened ? 1 : 1.04 }}
+          whileTap={{ scale: 0.97 }}
+          animate={opened ? {} : { rotate: [0, -1.5, 1.5, 0] }}
+          transition={{ duration: 2.4, repeat: opened ? 0 : Infinity, ease: "easeInOut" }}
+        >
+          {/* glow under box */}
+          <motion.div
+            className="absolute left-1/2 -translate-x-1/2 bottom-[-10px] w-[190px] h-[46px] rounded-full blur-2xl"
+            style={{ background: "radial-gradient(ellipse, rgba(255,111,181,.85), transparent 70%)" }}
+            animate={{ opacity: [0.45, 0.9, 0.45], scale: [1, 1.15, 1] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          />
+
+          {/* lid */}
+          <motion.div
+            className="gift-lid"
+            animate={
+              opened
+                ? { y: -170, x: 40, rotate: -34, opacity: 0 }
+                : { y: 0, x: 0, rotate: 0, opacity: 1 }
+            }
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="ribbon-v" />
+            <div className="gift-bow">
+              <span /><span /><span />
+            </div>
+          </motion.div>
+
+          {/* base */}
+          <div className="gift-base">
+            <div className="ribbon-v" />
+            <div className="ribbon-h" />
+          </div>
+
+          {/* light burst from inside */}
+          <AnimatePresence>
+            {opened && (
+              <motion.div
+                className="absolute left-1/2 -translate-x-1/2 bottom-[90px] w-[140px] h-[140px] rounded-full pointer-events-none"
+                initial={{ opacity: 0, scale: 0.3 }}
+                animate={{ opacity: [0, 1, 0], scale: [0.3, 2.4, 3] }}
+                transition={{ duration: 1.4 }}
+                style={{
+                  background: "radial-gradient(circle, rgba(255,255,255,.95), rgba(255,158,203,.5) 40%, transparent 70%)",
+                  zIndex: 4,
+                }}
+              />
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        <AnimatePresence>
+          {opened && (
+            <motion.div
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 0.45, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="glass rounded-3xl mt-10 sm:mt-14 px-6 sm:px-10 py-8 sm:py-10 relative overflow-hidden"
+            >
+              <div
+                className="absolute inset-x-0 top-0 h-px"
+                style={{ background: "linear-gradient(90deg,transparent,rgba(255,158,203,.9),transparent)" }}
+              />
+              <Heart className="w-8 h-8 mx-auto mb-4 text-blush" fill="currentColor" />
+              <p className="font-display text-lg sm:text-2xl leading-relaxed text-white/90">
+                {CONFIG.giftMessage}
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {!opened && (
+          <p className="mt-8 text-white/35 text-xs tracking-[0.25em] uppercase animate-pulse">
+            click the box
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   5. LOVE LETTER
+   ============================================================ */
+function LetterSection() {
+  const [opened, setOpened] = useState(false);
+
+  const toggle = () => {
+    const next = !opened;
+    setOpened(next);
+    if (next) fireHearts({ particleCount: 20, origin: { y: 0.55 } });
+  };
+
+  return (
+    <section id="letter" className="relative px-5 py-20 sm:py-28" style={{ zIndex: 2 }}>
+      <div className="max-w-3xl mx-auto text-center">
+        <SectionTitle
+          kicker="from my heart"
+          title={CONFIG.letterTitle}
+          sub={opened ? undefined : CONFIG.letterHint}
+          icon={Mail}
+        />
+
+        <Reveal>
+          <div
+            className={`envelope ${opened ? "open" : ""}`}
+            onClick={toggle}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && toggle()}
+          >
+            <div className="env-back" />
+            <div className="env-letter">
+              <div className="text-center px-4">
+                <p className="font-script text-xl text-[#c2568f]">To my favourite person</p>
+                <p className="text-[10px] tracking-[0.25em] uppercase text-[#b0728f] mt-2">
+                  with all my love
+                </p>
+              </div>
+            </div>
+            <div className="env-front" />
+            <div className="env-flap" />
+            <motion.div
+              className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 z-[6]"
+              animate={{ scale: [1, 1.16, 1], opacity: [0.85, 1, 0.85] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <Heart className="w-9 h-9 text-[#ff4d94]" fill="currentColor" />
+            </motion.div>
+          </div>
+        </Reveal>
+
+        <AnimatePresence>
+          {opened && (
+            <motion.div
+              initial={{ opacity: 0, height: 0, y: 20 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={{ opacity: 0, height: 0, y: 20 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="glass rounded-3xl mt-10 sm:mt-14 px-6 sm:px-10 py-8 sm:py-12 relative text-left">
+                <div
+                  className="absolute inset-x-0 top-0 h-px"
+                  style={{ background: "linear-gradient(90deg,transparent,rgba(247,201,160,.9),transparent)" }}
+                />
+                <div className="flex items-center justify-between mb-6">
+                  <span className="font-script text-2xl sm:text-3xl gold-glow">With love 💗</span>
+                  <Heart className="w-5 h-5 text-blush" fill="currentColor" />
+                </div>
+                <p className="font-body text-[15px] sm:text-lg leading-[1.9] text-white/85 whitespace-pre-line">
+                  {CONFIG.letterText}
+                </p>
+
+                {/* floating hearts inside the card */}
+                {Array.from({ length: 7 }).map((_, i) => (
+                  <motion.span
+                    key={i}
+                    className="absolute pointer-events-none select-none"
+                    style={{ left: `${8 + i * 13}%`, bottom: 6, fontSize: 14 + (i % 3) * 6 }}
+                    animate={{ y: [0, -70, 0], opacity: [0, 0.85, 0] }}
+                    transition={{
+                      duration: 5 + (i % 3),
+                      repeat: Infinity,
+                      delay: i * 0.7,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    💗
+                  </motion.span>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   6. MEMORY GALLERY
+   ============================================================ */
+function GallerySection() {
+  const [photos, setPhotos] = useState(() => {
+    try {
+      const saved = localStorage.getItem("bday-gallery-v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) {}
+    return CONFIG.gallery;
+  });
+
+  const inputRefs = useRef([]);
+
+  const persist = (next) => {
+    setPhotos(next);
+    try {
+      localStorage.setItem("bday-gallery-v1", JSON.stringify(next));
+    } catch (e) {
+      /* storage full — ignore, images still show this session */
+    }
+  };
+
+  const handleFile = async (index, file) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    try {
+      const dataUrl = await readImageFile(file);
+      const next = photos.map((p, i) => (i === index ? { ...p, src: dataUrl } : p));
+      persist(next);
+      fireHearts({ particleCount: 14, origin: { y: 0.6 } });
+    } catch (e) {
+      console.warn("Could not load image", e);
+    }
+  };
+
+  return (
+    <section id="gallery" className="relative px-5 py-20 sm:py-28" style={{ zIndex: 2 }}>
+      <div className="max-w-6xl mx-auto">
+        <SectionTitle
+          kicker="look back & smile"
+          title={CONFIG.galleryTitle}
+          sub={CONFIG.gallerySub}
+          icon={Camera}
+        />
+
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+          {photos.map((photo, i) => {
+            const rotate = [-2.2, 1.8, -1.2, 2.4, -1.6, 1.1][i % 6];
+            return (
+              <Reveal key={i} delay={i * 0.08}>
+                <motion.div
+                  className="group relative rounded-2xl sm:rounded-3xl overflow-hidden glass-soft cursor-pointer"
+                  style={{ rotate }}
+                  whileHover={{ y: -10, rotate: 0, scale: 1.03 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                  onClick={() => inputRefs.current[i]?.click()}
+                >
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    {photo.src ? (
+                      <img
+                        src={photo.src}
+                        alt={photo.caption}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div
+                        className="w-full h-full flex flex-col items-center justify-center gap-3 transition-transform duration-700 group-hover:scale-105"
+                        style={{
+                          background:
+                            "linear-gradient(150deg, rgba(255,158,203,0.18), rgba(160,107,255,0.22) 50%, rgba(247,201,160,0.16))",
+                        }}
+                      >
+                        <Camera className="w-8 h-8 text-white/55" />
+                        <span className="text-[10px] sm:text-xs tracking-[0.2em] uppercase text-white/50">
+                          add photo
+                        </span>
+                      </div>
+                    )}
+
+                    {/* hover sheen */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{ background: "linear-gradient(160deg, rgba(255,255,255,.22), transparent 45%)" }}
+                    />
+
+                    {/* caption */}
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4"
+                      style={{ background: "linear-gradient(to top, rgba(10,6,32,.92), rgba(10,6,32,0))" }}
+                    >
+                      <p className="text-[11px] sm:text-sm text-white/90 font-medium leading-snug">
+                        {photo.caption}
+                      </p>
+                    </div>
+                  </div>
+
+                  <input
+                    ref={(el) => (inputRefs.current[i] = el)}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => handleFile(i, e.target.files?.[0])}
+                  />
+                </motion.div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal delay={0.2}>
+          <p className="text-center text-white/35 text-xs mt-8">
+            Tip: your photos are saved on this device only 💗
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   7. FUN INTERACTIVE — tap for happiness
+   ============================================================ */
+function HappinessSection() {
+  const [message, setMessage] = useState(null);
+  const [floaters, setFloaters] = useState([]);
+  const idRef = useRef(0);
+
+  const tap = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    const text = CONFIG.happinessMessages[(Math.random() * CONFIG.happinessMessages.length) | 0];
+    setMessage({ text, id: ++idRef.current });
+
+    const emojis = ["💗", "✨", "🌸", "💫", "🎀", "💖", "🌟"];
+    const created = Array.from({ length: 9 }).map(() => ({
+      id: ++idRef.current,
+      x: rect.left + rect.width / 2 + (Math.random() - 0.5) * 180,
+      y: rect.top + rect.height / 2 + (Math.random() - 0.5) * 40,
+      emoji: emojis[(Math.random() * emojis.length) | 0],
+      dx: (Math.random() - 0.5) * 150,
+      size: 14 + Math.random() * 18,
+    }));
+
+    setFloaters((f) => [...f, ...created]);
+    const ids = created.map((c) => c.id);
+    setTimeout(() => setFloaters((f) => f.filter((x) => !ids.includes(x.id))), 2600);
+
+    confetti({
+      particleCount: 22,
+      spread: 65,
+      startVelocity: 30,
+      scalar: 0.9,
+      ticks: 160,
+      colors: CONFETTI_COLORS,
+      origin: {
+        x: (rect.left + rect.width / 2) / window.innerWidth,
+        y: (rect.top + rect.height / 2) / window.innerHeight,
+      },
+      disableForReducedMotion: true,
+    });
+  };
+
+  return (
+    <section id="happiness" className="relative px-5 py-20 sm:py-28" style={{ zIndex: 2 }}>
+      <div className="max-w-3xl mx-auto text-center">
+        <SectionTitle
+          kicker="instant joy"
+          title={CONFIG.happinessTitle}
+          sub={CONFIG.happinessSub}
+          icon={Sparkles}
+        />
+
+        <Reveal>
+          <motion.button
+            onClick={tap}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.94 }}
+            className="btn-primary px-8 sm:px-11 py-4 sm:py-5 rounded-full text-base sm:text-lg font-bold inline-flex items-center gap-3"
+          >
+            <Wand2 className="w-5 h-5" />
+            {CONFIG.happinessButton} ✨
+          </motion.button>
+        </Reveal>
+
+        <div className="h-28 sm:h-32 flex items-start justify-center mt-8">
+          <AnimatePresence mode="wait">
+            {message && (
+              <motion.div
+                key={message.id}
+                initial={{ opacity: 0, y: 24, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -18, scale: 0.95 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="glass rounded-full px-6 sm:px-8 py-3.5 text-sm sm:text-lg text-white/90 max-w-[92vw]"
+              >
+                {message.text}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* floating emoji layer */}
+      <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 60 }} aria-hidden="true">
+        <AnimatePresence>
+          {floaters.map((f) => (
+            <motion.span
+              key={f.id}
+              className="absolute select-none"
+              style={{ left: f.x, top: f.y, fontSize: f.size }}
+              initial={{ opacity: 0, y: 0, scale: 0.4 }}
+              animate={{ opacity: [0, 1, 1, 0], y: -190, x: f.dx, scale: [0.4, 1.25, 1, 0.7], rotate: f.dx * 0.25 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 2.4, ease: "easeOut" }}
+            >
+              {f.emoji}
+            </motion.span>
+          ))}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   8. CAKE CELEBRATION
+   ============================================================ */
+function CakeSection() {
+  const [blown, setBlown] = useState(false);
+  const [showWish, setShowWish] = useState(false);
+
+  const makeWish = () => {
+    if (blown) return;
+    setBlown(true);
+
+    setTimeout(() => {
+      fireConfetti({ particleCount: 160, spread: 140, origin: { y: 0.65 }, startVelocity: 50 });
+      fireHearts({ particleCount: 30, origin: { y: 0.55 } });
+    }, 500);
+    setTimeout(() => {
+      fireConfetti({ particleCount: 110, spread: 100, origin: { x: 0.25, y: 0.5 } });
+      fireConfetti({ particleCount: 110, spread: 100, origin: { x: 0.75, y: 0.5 } });
+    }, 900);
+    setTimeout(() => setShowWish(true), 1100);
+  };
+
+  return (
+    <section id="cake" className="relative px-5 py-20 sm:py-28" style={{ zIndex: 2 }}>
+      <div className="max-w-3xl mx-auto text-center">
+        <SectionTitle
+          kicker="sweetest part"
+          title={CONFIG.cakeTitle}
+          sub={CONFIG.cakeSub}
+          icon={CakeIcon}
+        />
+
+        <Reveal>
+          <div className="cake-wrap">
+            {/* candles */}
+            <div className="candles">
+              {[0, 1, 2].map((i) => (
+                <div className="candle" key={i}>
+                  <div className={`flame ${blown ? "out" : ""}`} />
+                  {blown && (
+                    <>
+                      <div className="smoke" style={{ animationDelay: `${i * 0.12}s` }} />
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="cake-layer layer-top" />
+            <div className="cake-layer layer-mid" />
+            <div className="cake-layer layer-bot" />
+            <div className="cake-plate" />
+
+            {/* glow */}
+            <motion.div
+              className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[280px] h-[80px] rounded-full blur-3xl -z-10"
+              style={{ background: "radial-gradient(ellipse, rgba(255,111,181,.8), transparent 70%)" }}
+              animate={{ opacity: blown ? [0.3, 0.6, 0.3] : [0.5, 0.95, 0.5] }}
+              transition={{ duration: 2.8, repeat: Infinity }}
+            />
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <button
+            onClick={makeWish}
+            disabled={blown}
+            className={`mt-10 px-8 sm:px-10 py-4 rounded-full font-bold text-base sm:text-lg inline-flex items-center gap-3 transition-all duration-500 ${
+              blown ? "btn-ghost text-white/45 cursor-not-allowed" : "btn-primary"
+            }`}
+          >
+            <Star className="w-5 h-5" />
+            {blown ? "Wish made ✨" : `${CONFIG.wishButton} ✨`}
+          </button>
+        </Reveal>
+
+        <AnimatePresence>
+          {showWish && (
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="glass rounded-3xl mt-10 px-6 sm:px-10 py-8 relative overflow-hidden"
+            >
+              <h3 className="font-display text-2xl sm:text-4xl font-bold text-glow">
+                {CONFIG.wishMessage} 🎂✨
+              </h3>
+              <p className="mt-3 text-white/55 text-sm">I'll be right here, hoping they all come true.</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   FIREWORKS CANVAS (finale)
+   ============================================================ */
+function FireworksCanvas({ active }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, dpr = 1, raf = 0, parts = [], last = 0;
+    const COLORS = ["#ff9ecb", "#ff6fb5", "#c9a7ff", "#f7c9a0", "#ffffff", "#8ee7ff"];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function burst() {
+      const x = w * 0.15 + Math.random() * w * 0.7;
+      const y = h * 0.1 + Math.random() * h * 0.45;
+      const color = COLORS[(Math.random() * COLORS.length) | 0];
+      const n = 42 + Math.floor(Math.random() * 26);
+      for (let i = 0; i < n; i++) {
+        const angle = (Math.PI * 2 * i) / n + Math.random() * 0.1;
+        const speed = Math.random() * 2.6 + 1;
+        parts.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.01,
+          color: Math.random() < 0.25 ? "#ffffff" : color,
+          r: Math.random() * 1.8 + 0.8,
+        });
+      }
+    }
+
+    function loop(ts) {
+      raf = requestAnimationFrame(loop);
+      if (ts - last > 950) { last = ts; burst(); }
+
+      // fade previous frame while keeping transparency
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.16)";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = "lighter";
+      parts = parts.filter((p) => p.life > 0);
+      for (const p of parts) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.028;
+        p.vx *= 0.988;
+        p.vy *= 0.988;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    raf = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, [active]);
+
+  return <canvas ref={ref} className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" />;
+}
+
+/* ============================================================
+   9. FINAL SURPRISE
+   ============================================================ */
+function Finale() {
+  const ref = useRef(null);
+  const [active, setActive] = useState(false);
+  const [fired, setFired] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        setActive(entry.isIntersecting);
+        if (entry.isIntersecting && !fired) {
+          setFired(true);
+          bigCelebration();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [fired]);
+
+  return (
+    <section
+      ref={ref}
+      id="finale"
+      className="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 py-24 overflow-hidden"
+      style={{ zIndex: 2 }}
+    >
+      {active && <FireworksCanvas active={active} />}
+      <Balloons count={8} />
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10"
+      >
+        <motion.div
+          animate={{ scale: [1, 1.12, 1] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          className="mx-auto mb-7 w-fit"
+        >
+          <Heart className="w-14 h-14 text-blush" fill="currentColor" style={{ filter: "drop-shadow(0 0 26px rgba(255,111,181,.9))" }} />
+        </motion.div>
+
+        <h2 className="font-display font-black text-glow leading-[1.12] text-[2rem] sm:text-5xl md:text-6xl max-w-4xl mx-auto">
+          {CONFIG.finalTitle} 💗
+        </h2>
+
+        <div className="divider-glow my-8 max-w-sm mx-auto" />
+
+        <p className="max-w-2xl mx-auto text-sm sm:text-lg leading-[1.9] text-white/75">
+          {CONFIG.finalMessage}
+        </p>
+
+        <motion.button
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={bigCelebration}
+          className="btn-primary mt-11 px-8 sm:px-10 py-4 rounded-full font-bold text-base flex items-center gap-3 mx-auto"
+        >
+          <PartyPopper className="w-5 h-5" />
+          One more celebration 🎉
+        </motion.button>
+
+        <p className="mt-14 font-script text-2xl sm:text-3xl gold-glow">
+          Forever yours
+        </p>
+        <p className="mt-2 text-[10px] tracking-[0.35em] uppercase text-white/25">
+          made with love, for {CONFIG.herName}
+        </p>
+      </motion.div>
+    </section>
+  );
+}
+
+/* ============================================================
+   MUSIC BUTTON (optional)
+   ============================================================ */
+function MusicButton() {
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  if (!CONFIG.musicUrl) return null;
+
+  const toggle = async () => {
+    const el = audioRef.current;
+    if (!el) return;
+    try {
+      if (playing) { el.pause(); setPlaying(false); }
+      else { await el.play(); setPlaying(true); }
+    } catch (e) { console.warn("Audio blocked", e); }
+  };
+
+  return (
+    <>
+      <audio ref={audioRef} src={CONFIG.musicUrl} loop preload="none" />
+      <motion.button
+        onClick={toggle}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.92 }}
+        className="fixed top-4 right-4 z-[70] glass w-11 h-11 rounded-full flex items-center justify-center"
+        aria-label="Toggle music"
+      >
+        {playing ? <Pause className="w-4 h-4 text-blush" /> : <Music className="w-4 h-4 text-blush" />}
+      </motion.button>
+    </>
+  );
+}
+
+/* ============================================================
+   MAIN APP
+   ============================================================ */
+function App() {
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("no-scroll", !entered);
+    if (entered) window.scrollTo({ top: 0, behavior: "auto" });
+  }, [entered]);
+
+  const handleEnter = () => {
+    bigCelebration();
+    setTimeout(() => setEntered(true), 620);
+  };
+
+  return (
+    <div className="relative min-h-screen bg-midnight text-white overflow-x-hidden font-body">
+      <AuroraOrbs />
+      <ParticleField />
+      <MusicButton />
+
+      <AnimatePresence>
+        {!entered && <IntroScreen key="intro" onEnter={handleEnter} />}
+      </AnimatePresence>
+
+      {entered && (
+        <motion.main
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
+          style={{ zIndex: 2 }}
+        >
+          <ScrollProgress />
+          <Hero />
+          <CountdownSection />
+          <GiftSection />
+          <LetterSection />
+          <GallerySection />
+          <HappinessSection />
+          <CakeSection />
+          <Finale />
+        </motion.main>
+      )}
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+</body>
+  </html>
